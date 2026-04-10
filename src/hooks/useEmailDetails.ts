@@ -107,7 +107,7 @@ function mapGmailMessageToDetails(message: any): MessageDetails {
     lastAction: "New message",
     body: message?.body?.text,
     htmlBody: message?.body?.html,
-    tags: message?.labelIds?.map((label) => {
+    tags: message?.labelIds?.map((label: string) => {
       // Map Gmail labels to more user-friendly tags
       switch (label) {
         case "CATEGORY_PERSONAL":
@@ -174,7 +174,7 @@ async function fetchThreadDetails(threadId: string): Promise<ThreadDetails> {
 export function useMessageDetails(messageId: string | null) {
   return useQuery({
     queryKey: ['messageDetails', messageId],
-    queryFn: () => fetchMessageDetails(messageId),
+    queryFn: () => fetchMessageDetails(messageId ?? ''),
     enabled: !!messageId,
     staleTime: 1000 * 60 * 5, // 5 minutes
     retry: 1,
@@ -184,7 +184,7 @@ export function useMessageDetails(messageId: string | null) {
 export function useThreadDetails(threadId: string | null) {
   return useQuery({
     queryKey: ['threadDetails', threadId],
-    queryFn: () => fetchThreadDetails(threadId),
+    queryFn: () => fetchThreadDetails(threadId ?? ''),
     enabled: !!threadId,
     staleTime: 1000 * 60 * 5, // 5 minutes
     retry: 1,

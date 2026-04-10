@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import { AIAssistantPanel } from './components/AIAssistantPanel'
 import { EmailDetailPanel } from './components/EmailDetailPanel'
 import { EmailListPanel } from './components/EmailListPanel'
 import { HeroSection } from './components/HeroSection'
@@ -266,7 +267,10 @@ function App() {
                   authorEmail: currentUser.email,
                   sentAt: 'Just now',
                   direction: 'outbound',
-                  body: formattedReply,
+                  body: {
+                    text: formattedReply,
+                    html: '',
+                  },
                 },
               ],
             }
@@ -322,6 +326,8 @@ function App() {
           />
         </div>
       </section>
+
+      <AIAssistantPanel selectedEmail={selectedEmail} />
     </main>
   )
 }
